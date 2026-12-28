@@ -1,0 +1,3 @@
+images,nombre,correlation_mediane,correlation_q95,correlation_max
+images generees,128,0.667,0.821,0.863
+vraies photos du test,500,0.589,0.766,0.886

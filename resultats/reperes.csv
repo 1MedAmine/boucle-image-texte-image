@@ -1,0 +1,7 @@
+repere,images,similarite_clip_juge,accord_312_attributs_pct,accord_attributs_couleur_pct,plus_proche_voisin_meme_espece_pct
+photo d'une autre espece,500,0.167,74.6,77.4,
+attributs les plus courants sans regarder l'image,500,,81.4,83.5,
+autre photo de la meme espece,500,0.662,86.2,87.6,80.2
+meme photo apres le VAE seul,200,0.918,93.6,94.5,74.5
+boucle avec la bonne phrase (images enregistrees),64,0.625,87.5,90.4,
+boucle avec la phrase d'une autre espece,64,0.218,76.9,80.5,

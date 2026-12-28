@@ -1,0 +1,13 @@
+modele,decodage,CIDEr-D,part_du_moule_pct,phrases_differentes_sur_2933
+LSTM,glouton,0.458,22.0,516
+LSTM,beam5,0.751,84.4,91
+LSTM,beam5+rerank_clip,0.669,70.3,299
+Transformer,glouton,0.520,47.9,444
+Transformer,beam5,0.740,93.6,106
+Transformer,beam5+rerank_clip,0.643,66.6,343
+Transformer+SCST(CIDEr),glouton,0.744,100.0,62
+Transformer+SCST(CIDEr),beam5,0.747,100.0,47
+Transformer+SCST(CIDEr),beam5+rerank_clip,0.648,100.0,242
+Transformer+SCST(CIDEr+CLIP),glouton,0.737,100.0,86
+Transformer+SCST(CIDEr+CLIP),beam5,0.738,100.0,84
+Transformer+SCST(CIDEr+CLIP),beam5+rerank_clip,0.688,100.0,276

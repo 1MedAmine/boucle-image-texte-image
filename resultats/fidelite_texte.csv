@@ -1,0 +1,3 @@
+images,nombre,score_CLIP_juge,R_precision_juge_pct
+images generees (guidance 4),10000,46.0,21.9
+vraies photos du test,10000,46.0,23.7
