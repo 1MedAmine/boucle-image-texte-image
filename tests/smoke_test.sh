@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Test de bout en bout sur un faux CUB minuscule, sans GPU et sans Internet (poids aléatoires).
 # Vérifie que chaque script tourne, que les checkpoints se rechargent et que la boucle complète produit ses sorties.
-#   bash tests/smoke_test.sh            (≈ 10 à 20 min sur CPU)
+#   bash tests/smoke_test.sh            (≈ 10 min sur 2 cœurs)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 T=${TMPDIR:-/tmp}/cubloop_smoke
@@ -38,5 +38,12 @@ python scripts/run_loop.py --data_dir $D --captioner_ckpt $T/cap_scst/best.pt --
     --ldm_ckpt $T/ldm_resume/ldm_ema.pt --vae_ckpt $T/vae/vae.pt --judge_ckpt $T/clip_judge/best.pt \
     --attr_ckpt $T/attr_clf/best.pt --out_dir $T/loop --max_images 8 --batch_size 4 --n_gen 2 --steps 4 --beam 3
 
+python scripts/reperes_boucle.py --data_dir $D --judge_ckpt $T/clip_judge/best.pt --attr_ckpt $T/attr_clf/best.pt \
+    --vae_ckpt $T/vae/vae.pt --loop_images $T/loop/images --out_dir $T/reperes --max_images 8 --vae_images 8 --num_pairs 64 --batch_size 16
+python scripts/verifie_memorisation.py --data_dir $D --images_dir $T/loop/images --judge_ckpt $T/clip_judge/best.pt \
+    --out_dir $T/memorisation --reference 16
+python scripts/analyse_boucle.py --loop_dir $T/loop --captions_dir $T/eval_captioner --out_dir $T/analyse --n_boot 200
+
 test -f $T/loop/summary.json && test -f $T/loop/loop_examples.png && test -f $T/eval_captioner/metrics.csv
+test -f $T/reperes/reperes.json && test -f $T/memorisation/memorisation.json && test -f $T/analyse/analyse.json
 echo "SMOKE TEST OK : sorties dans $T"
