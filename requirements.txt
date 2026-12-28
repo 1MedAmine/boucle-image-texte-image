@@ -1,0 +1,7 @@
+# PyTorch, torchvision, numpy, Pillow, scikit-learn et matplotlib sont déjà installés sur Kaggle.
+timm>=0.9
+lpips>=0.1.4
+torchmetrics>=1.0
+torch-fidelity>=0.3
+# optionnel : METEOR et SPICE (Java requis)
+# pycocoevalcap
