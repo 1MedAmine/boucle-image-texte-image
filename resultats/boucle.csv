@@ -1,0 +1,9 @@
+mesure,description_generee,description_humaine
+similarite_clip_juge,0.542,0.496
+accord_312_attributs_pct,84.8,83.1
+accord_attributs_couleur_pct,87.5,85.8
+plus_proche_voisin_meme_espece_pct,22.6,19.6
+R@1_pct,0.6,0.4
+R@5_pct,4.6,1.4
+R@10_pct,7.8,5.8
+rang_median,160.5,214

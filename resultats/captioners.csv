@@ -1,0 +1,13 @@
+modele,decodage,BLEU-1,BLEU-4,CIDEr-D,ROUGE-L
+LSTM,glouton,90.2,52.7,0.458,64.7
+LSTM,beam5,91.9,66.5,0.751,75.2
+LSTM,beam5+rerank_clip,91.4,62.4,0.669,72.7
+Transformer,glouton,89.5,57.0,0.520,67.8
+Transformer,beam5,91.1,66.3,0.740,74.6
+Transformer,beam5+rerank_clip,91.0,61.2,0.643,71.6
+Transformer+SCST(CIDEr),glouton,88.9,64.3,0.744,74.1
+Transformer+SCST(CIDEr),beam5,91.1,66.2,0.747,74.6
+Transformer+SCST(CIDEr),beam5+rerank_clip,81.6,57.1,0.648,71.4
+Transformer+SCST(CIDEr+CLIP),glouton,91.2,66.7,0.737,75.0
+Transformer+SCST(CIDEr+CLIP),beam5,91.3,66.7,0.738,75.1
+Transformer+SCST(CIDEr+CLIP),beam5+rerank_clip,90.7,64.4,0.688,73.8
