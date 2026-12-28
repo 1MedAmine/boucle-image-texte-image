@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Données CUB-200-2011 et fichiers préparés
+/data/
+cub_data/
+latents/
+
+# Poids des modèles entraînés (trop volumineux pour GitHub)
+*.pt
+*.pth
+
+# Environnement et IDE
+.env
+.vscode/
+.idea/
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
