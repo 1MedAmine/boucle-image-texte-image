@@ -19,7 +19,7 @@ Le projet réunit un captioner **CNN + Transformer**, un **CLIP** entraîné sur
 
 | Résultat, sur 50 espèces jamais vues | Score | Repère |
 |---|---|---|
-| Réalisme des images générées (FID, plus bas = mieux) | **15,93** | GAN spécialisés : 14,8 à 24,0 |
+| Réalisme des images générées (FID, plus bas = mieux) | **15,93** | DF-GAN : 14,8 ; AttnGAN : 24,0 |
 | Fidélité au texte (score CLIP du juge) | **46,0** | vraies photos : 46,0 |
 | Couleurs retrouvées après la boucle | **87,5 %** | même espèce : 87,6 % ; autre espèce : 77,4 % |
 | Espèce retrouvée après la boucle | **22,6 %** | hasard : 2 % ; vraie photo : 80,2 % |
@@ -68,7 +68,7 @@ Deux récompenses sont comparées : CIDEr-D seul, puis CIDEr-D + 5 × similarit
 
 ### 3. La diffusion latente (texte → image)
 
-- **VAE** : compresse l'image de 256 × 256 × 3 en 32 × 32 × 4, soit 48 fois moins de valeurs (pertes L1, perceptuelle LPIPS et PatchGAN ; reconstruction à 26,8 dB de PSNR)
+- **VAE** : compresse l'image de 256 × 256 × 3 en 32 × 32 × 4, soit 48 fois moins de valeurs (pertes L1, perceptuelle LPIPS et PatchGAN). Reconstruction : PSNR de 26,8 dB sur 16 photos de validation
 - **U-Net** : 142,6 M de paramètres, self-attention et cross-attention vers les mots de la description
 - **Entraînement** : 150 000 steps sur 2 GPU, environ 17 h, pondération Min-SNR et moyenne glissante des poids (EMA)
 - **Génération** : 25 étapes (DPM-Solver++), avec guidance sans classifieur :
