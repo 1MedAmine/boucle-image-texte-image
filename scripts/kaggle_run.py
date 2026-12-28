@@ -18,7 +18,7 @@ Inputs à ajouter au notebook :
   2 : GPU 0 = captioner mini-GPT | GPU 1 = captioner LSTM (baseline)
   3 : diffusion latente sur les 2 GPU (test express du multi-GPU, repli sur 1 GPU si besoin)
   4 : GPU 0 = SCST CIDEr + CLIP | GPU 1 = SCST CIDEr seul
-  5 : GPU 0 = évaluation des captioners puis boucle complète | GPU 1 = évaluation du générateur
+  5 : GPU 0 = évaluation des captioners, boucle complète, puis contrôles | GPU 1 = évaluation du générateur
 """
 
 import argparse
@@ -222,7 +222,7 @@ def etape5(D, guidance_loop):
     final_gen = ["bash", "-c",
                  f"W=$({PY} -c \"{pick_w}\") && echo \"meilleure guidance : $W\" && "
                  f"{PY} {script('eval_generator.py')} --data_dir {D} --ldm_ckpt {ldm} --vae_ckpt {vae} "
-                 f"--clip_ckpt {clip} --judge_ckpt {judge} --guidance $W --num_images 0 "
+                 f"--clip_ckpt {clip} --judge_ckpt {judge} --guidance $W --num_images 10000 "
                  f"--out_dir {w}/eval_generator_final"]
     return [
         Lane(0, [("eval_captioner", [PY, script("eval_captioner.py"), "--data_dir", D, "--ckpts",
@@ -230,10 +230,16 @@ def etape5(D, guidance_loop):
                                      "--out_dir", f"{w}/eval_captioner"]),
                  ("loop", [PY, script("run_loop.py"), "--data_dir", D, "--captioner_ckpt", best, "--clip_ckpt", clip,
                            "--ldm_ckpt", ldm, "--vae_ckpt", vae, "--judge_ckpt", judge, "--attr_ckpt", attr,
-                           "--guidance", str(guidance_loop), "--max_images", "500", "--out_dir", f"{w}/loop"])]),
+                           "--guidance", str(guidance_loop), "--max_images", "500", "--out_dir", f"{w}/loop"]),
+                 ("reperes", [PY, script("reperes_boucle.py"), "--data_dir", D, "--judge_ckpt", judge, "--attr_ckpt",
+                              attr, "--vae_ckpt", vae, "--loop_images", f"{w}/loop/images", "--out_dir", f"{w}/reperes"]),
+                 ("memorisation", [PY, script("verifie_memorisation.py"), "--data_dir", D, "--images_dir",
+                                   f"{w}/loop/images", "--judge_ckpt", judge, "--out_dir", f"{w}/memorisation"]),
+                 ("analyse", [PY, script("analyse_boucle.py"), "--loop_dir", f"{w}/loop", "--captions_dir",
+                              f"{w}/eval_captioner", "--out_dir", f"{w}/analyse"])]),
         Lane(1, [("eval_generator", [PY, script("eval_generator.py"), "--data_dir", D, "--ldm_ckpt", ldm,
                                      "--vae_ckpt", vae, "--clip_ckpt", clip, "--judge_ckpt", judge,
-                                     "--guidance", "1,2,3,4,5,7", "--num_images", "5000",
+                                     "--guidance", "2,3,4,5", "--num_images", "3000",
                                      "--out_dir", f"{w}/eval_generator"]),
                  ("eval_generator_final", final_gen)]),
     ]
@@ -272,7 +278,8 @@ def main():
     say("bilan :")
     for name, code, dt in results:
         print(f"    {name:22s} {'OK' if code == 0 else 'ÉCHEC (code ' + str(code) + ')'} en {dt:.0f} min", flush=True)
-    for pattern in ("*/metrics.json", "ldm/progress.json", "loop/summary.json"):
+    for pattern in ("*/metrics.json", "ldm/progress.json", "loop/summary.json", "reperes/reperes.json",
+                    "memorisation/memorisation.json", "analyse/analyse.json"):
         for p in sorted(glob.glob(os.path.join(WORK, pattern))):
             try:
                 print(f"--- {os.path.relpath(p, WORK)}\n{open(p).read()[:1500]}", flush=True)
